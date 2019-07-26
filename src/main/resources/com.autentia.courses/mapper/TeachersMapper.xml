@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<resultMap type="com.autentia.courses.domain.Autor" id="teacherResult">
+<resultMap id="teacherResult" type="Teacher">
     <id column="idTeacher" property="idTeacher" javaType="int"/>
     <result column="teacherName" property="teacherName" javaType="string"/>
 </resultMap>
