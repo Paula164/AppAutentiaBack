@@ -4,12 +4,14 @@ public class Teacher {
 
     private int idTeacher;
     private String teacherName;
+    private String teacherPhoto;
 
     public Teacher(){}
 
-    public Teacher(int idTeacher, String teacherName) {
+    public Teacher(int idTeacher, String teacherName, String teacherPhoto) {
         this.idTeacher = idTeacher;
         this.teacherName = teacherName;
+        this.teacherPhoto = teacherPhoto;
     }
 
     public int getIdTeacher() {
@@ -18,5 +20,9 @@ public class Teacher {
 
     public String getTeacherName() {
         return teacherName;
+    }
+
+    public String getTeacherPhoto() {
+        return teacherPhoto;
     }
 }

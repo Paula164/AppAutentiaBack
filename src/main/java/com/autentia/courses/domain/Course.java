@@ -9,28 +9,28 @@ public class Course {
     private String level;
     private int numberOfHours;
     private boolean active;
-    private int idTeacher;
-    private String teacherName;
+    private Teacher teacher;
+    private String coursePhoto;
 
     public Course(){}
 
-    public Course(int idCourse, String title, String level, int numberOfHours, boolean active, int idTeacher, String teacherName) {
+    public Course(int idCourse, String title, String level, int numberOfHours, boolean active, String coursePhoto, Teacher teacher) {
         this.idCourse = idCourse;
         this.title = title;
         this.level = level;
         this.numberOfHours = numberOfHours;
         this.active = active;
-        this.idTeacher = idTeacher;
-        this.teacherName = teacherName;
+        this.coursePhoto = coursePhoto;
+        this.teacher = teacher;
     }
 
-    public Course(String title, String level, int numberOfHours, boolean active, int idTeacher, String teacherName) {
+    public Course(String title, String level, int numberOfHours, boolean active, String coursePhoto, Teacher teacher) {
         this.title = title;
         this.level = level;
         this.numberOfHours = numberOfHours;
         this.active = active;
-        this.idTeacher = idTeacher;
-        this.teacherName = teacherName;
+        this.teacher = teacher;
+        this.coursePhoto = coursePhoto;
     }
 
     public int getIdCourse() {
@@ -53,12 +53,12 @@ public class Course {
         return active;
     }
 
-    public String getTeacherName() {
-        return teacherName;
+    public Teacher getTeacher() {
+        return teacher;
     }
 
-    public int getIdTeacher() {
-        return idTeacher;
+    public String getCoursePhoto() {
+        return coursePhoto;
     }
 
     @Override
@@ -69,14 +69,14 @@ public class Course {
         return idCourse == course.idCourse && numberOfHours == course.numberOfHours &&
                 active == course.active &&
                 title.equals(course.title) &&
+                coursePhoto.equals(course.coursePhoto) &&
                 level.equals(course.level) &&
-                idTeacher == course.idTeacher &&
-                teacherName == teacherName;
+                teacher.equals(course.teacher);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(title, level, numberOfHours, active, idTeacher, teacherName);
+        return Objects.hash(title, level, numberOfHours, active, teacher, coursePhoto);
     }
 
 }

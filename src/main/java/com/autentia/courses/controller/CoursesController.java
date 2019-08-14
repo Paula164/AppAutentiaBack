@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@CrossOrigin
 public class CoursesController {
 
 
@@ -18,6 +19,11 @@ public class CoursesController {
     @Autowired
     public CoursesController(CoursesService coursesService) {
         this.coursesService = coursesService;
+    }
+
+    @RequestMapping(value = "/levels", method = RequestMethod.GET)
+    public List<String> getLevels() {
+        return coursesService.getLevels();
     }
 
     @RequestMapping(value = "/courses", method = RequestMethod.GET)
@@ -32,8 +38,7 @@ public class CoursesController {
 
     @RequestMapping(value = "/courses", method = RequestMethod.POST)
     public ResponseEntity addNewCourse(@RequestBody Course newCourse) {
-        if(newCourse.getTitle() == null || newCourse.getLevel() == null || newCourse.getNumberOfHours() < 1 ||
-                newCourse.getTeacherName() == null || newCourse.getIdTeacher() < 1) {
+        if(newCourse.getTitle() == null || newCourse.getLevel() == null || newCourse.getNumberOfHours() < 1) {
             return new ResponseEntity<Void>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
         coursesService.addNewCourse(newCourse);

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.autentia.courses.mapper.CoursesMapper">
+    <resultMap id="courseResultWithTeacher" type="com.autentia.courses.domain.Course">
+        <constructor>
+            <idArg column="idCourse" javaType="_int"/>
+            <arg column="title" javaType="String"/>
+            <arg column="level" javaType="String"/>
+            <arg column="numberOfHours" javaType="_int"/>
+            <arg column="active" javaType="_boolean"/>
+            <arg column="coursePhoto" javaType="String"/>
+            <arg javaType="com.autentia.courses.domain.Teacher" resultMap="com.autentia.courses.mapper.TeachersMapper.teacherResult"/>
+        </constructor>
+    </resultMap>
+
+    <select id="getCourses" resultMap="courseResultWithTeacher">
+        SELECT c.idCourse,c.title,c.level,c.numberOfHours,c.active,c.coursePhoto,t.idTeacher,t.teacherName,t.teacherPhoto
+        FROM COURSES AS c LEFT JOIN TEACHERS AS t
+        ON t.idTeacher=c.idTeacher
+    </select>
+
+    <select id="getLevels" resultType="String">
+        SELECT DISTINCT level FROM COURSES
+    </select>
+
+    <select id="getCourse" parameterType="_int" resultMap="courseResultWithTeacher">
+        SELECT c.idCourse,c.title,c.level,c.numberOfHours,c.active,c.coursePhoto,t.idTeacher,t.teacherName,t.teacherPhoto FROM COURSES c,TEACHERS t WHERE c.idTeacher=t.idTeacher and idCourse=#{idCourse}
+    </select>
+
+    <select id="addCourse" parameterType="com.autentia.courses.domain.Course">
+        INSERT INTO COURSES (title,level,numberOfHours,active,coursePhoto,idTeacher) VALUES (#{title},#{level},#{numberOfHours},#{active},#{coursePhoto},#{teacher.idTeacher})
+    </select>
+
+    <select id="deleteCourse" parameterType="_int">
+        DELETE FROM COURSES WHERE idCourse=#{idCourse}
+    </select>
+
+</mapper>

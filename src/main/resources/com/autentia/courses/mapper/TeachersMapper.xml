@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.autentia.courses.mapper.TeachersMapper">
+    <resultMap id="teacherResult" type="Teacher">
+        <id column="idTeacher" property="idTeacher" javaType="int"/>
+        <result column="teacherName" property="teacherName" javaType="string"/>
+        <result column="teacherPhoto" property="teacherPhoto" javaType="string"/>
+    </resultMap>
+
+
+    <select id="getTeachers" resultMap="teacherResult">
+        SELECT * FROM TEACHERS
+    </select>
+
+    <select id="addTeacher">
+        INSERT INTO TEACHERS (teacherName,teacherPhoto) VALUES (#{teacherName},#{teacherPhoto})
+    </select>
+
+</mapper>

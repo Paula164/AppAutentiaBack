@@ -17,6 +17,10 @@ public class CoursesService {
         this.repository = repository;
     }
 
+    public List<String> getLevels() {
+        return repository.getLevels();
+    }
+
     public List<Course> getActiveCourses() {
         return repository.getActiveCourses();
     }
